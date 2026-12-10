@@ -2,7 +2,7 @@
 // Uygulamanın kendi dosyaları kurulumda önbelleğe alınır; CDN'den gelen kütüphaneler
 // (Tone.js, MediaPipe, el modeli, piyano sesleri) ilk kullanımda önbelleğe alınır.
 // Böylece bir kez internetle açıldıktan sonra uçak modunda bile çalışır.
-const VERSION = "kucuk-sef-v2";
+const VERSION = "kucuk-sef-v3";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
