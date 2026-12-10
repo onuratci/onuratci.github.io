@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Küçük Şef – Prototip</title>
+<title>Küçük Şef</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14121f">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Küçük Şef">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root { color-scheme: dark; }
   * { box-sizing: border-box; }
@@ -23,6 +31,10 @@
   button { font-size: 1.2rem; padding: 14px 30px; border-radius: 999px; border: 0; background: #ffcf4a; color: #222;
            font-weight: 700; margin: 10px; cursor: pointer; }
   button:disabled { opacity: .5; }
+  #install { display: none; font-size: .95rem; padding: 8px 16px; margin: 0 0 0 8px; background: #2a2540; color: #ffd56a;
+             border: 1px solid #ffd56a; }
+  #iosHint { display: none; font-size: .85rem; opacity: .85; margin-top: 6px; }
+  @media (display-mode: standalone) { #install, #iosHint, small { display: none !important; } }
   small { opacity: .6; text-align: center; padding: 0 16px 16px; max-width: 640px; line-height: 1.4; }
 </style>
 </head>
@@ -37,6 +49,8 @@
     <option value="twinkle">Mozart – Ah vous dirai-je, maman (Twinkle Twinkle)</option>
     <option value="joy">Beethoven – Neşeye Övgü (9. Senfoni)</option>
   </select>
+  <button id="install">📲 Telefona yükle</button>
+  <div id="iosHint">iPhone/iPad: Safari'de <b>Paylaş</b> ⬆️ → <b>Ana Ekrana Ekle</b> ile yükleyebilirsin.</div>
 </header>
 <div id="stage">
   <canvas id="stagec"></canvas>
@@ -483,6 +497,15 @@ function paintHall(g) {
 
   // Mozart portresi (orgun ortasında, oval altın çerçeve)
   mozartPortrait(g, 480, 118);
+  // "VIENNA" plaketi (kornişin ortasında)
+  const vg2 = g.createLinearGradient(0, 54, 0, 80);
+  vg2.addColorStop(0, "#fff0b8"); vg2.addColorStop(1, "#c28f2c");
+  g.fillStyle = vg2; rr(g, 375, 52, 210, 28, 6); g.fill();
+  g.strokeStyle = "#7a5313"; g.lineWidth = 2; rr(g, 379, 57, 202, 20, 4); g.stroke();
+  g.fillStyle = "#4a3008"; g.font = "bold 17px Georgia, serif"; g.textAlign = "center";
+  if ("letterSpacing" in g) g.letterSpacing = "6px";
+  g.fillText("VIENNA", 483, 73);
+  if ("letterSpacing" in g) g.letterSpacing = "0px";
 
   // org balkonu: korkuluk + koro/seyirciler
   for (let i = 0; i < 22; i++) {
@@ -513,11 +536,12 @@ function paintHall(g) {
   sp.addColorStop(0, "rgba(255,240,200,0.28)"); sp.addColorStop(1, "rgba(255,240,200,0)");
   g.fillStyle = sp; g.fillRect(200, 300, 560, 300);
   // şef kürsüsü
-  g.fillStyle = "#7a1f22"; g.fillRect(440, 490, 80, 56);
-  g.fillStyle = "#9a2c2f"; g.fillRect(432, 482, 96, 10);
-  g.fillStyle = "#e9c25a"; g.fillRect(432, 491, 96, 2);
-  g.fillStyle = "#ffd56a"; g.font = "bold 15px system-ui, sans-serif"; g.textAlign = "center";
-  g.fillText("ŞEF", 480, 520);
+  g.fillStyle = "#7a1f22"; g.fillRect(426, 490, 108, 56);
+  g.fillStyle = "#9a2c2f"; g.fillRect(418, 482, 124, 10);
+  g.fillStyle = "#e9c25a"; g.fillRect(418, 491, 124, 2);
+  g.strokeStyle = "#e9c25a"; g.lineWidth = 1.5; g.strokeRect(432, 502, 96, 26);
+  g.fillStyle = "#ffd56a"; g.font = "bold 15px Georgia, serif"; g.textAlign = "center";
+  g.fillText("DENİZ ŞEF", 480, 520);
 
   // avizeler
   for (const x of [170, 790]) chandelier(g, x);
@@ -1150,6 +1174,32 @@ $("start").onclick = async () => {
     ? "Hazır! Elini aşağı yukarı salla, orkestra başlasın 👋"
     : "Kamera açılamadı (HTTPS/localhost gerekir). Sahneye ritmik dokunarak tempo ver 👆");
 };
+</script>
+<script>
+  // ---------- Kurulum (PWA) ----------
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(console.warn));
+  }
+  let deferredPrompt = null;
+  const installBtn = document.getElementById("install");
+  // Android / Chrome / Edge: tarayıcı kuruluma hazır olunca butonu göster
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = "inline-block";
+  });
+  installBtn.addEventListener("click", async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.style.display = "none";
+  });
+  window.addEventListener("appinstalled", () => { installBtn.style.display = "none"; });
+  // iOS'ta kurulum butonu yok; kullanıcıya nasıl ekleneceğini göster
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (isIOS && !standalone) document.getElementById("iosHint").style.display = "block";
 </script>
 </body>
 </html>
