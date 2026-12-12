@@ -52,7 +52,7 @@ Currently, I serve as an Engineering Manager at **Getir**, where I work in the A
 Leading the Advertising Tech team in developing B2B ad management platforms, focusing on ad server optimization and campaign performance enhancement.
 
 ### Lead Software Developer - Definex A.S (2022-2023)
-Developed middleware solutions for Garanti Bank Turkey, improving development speed significantly and reducing security risks in transformation projects.
+Developed middleware solutions for a large Turkish bank, improving development speed significantly and reducing security risks in transformation projects.
 
 ### Engineering Manager - Huawei A.S (2022)
 Improved search download conversion rates through NLP and ML model integration, achieving a 20% increase using OpenSearch KNN algorithms.

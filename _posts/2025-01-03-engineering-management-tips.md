@@ -95,7 +95,7 @@ You might write less code, but your technical involvement actually becomes more 
 - **Technical RFC process**: Lead discussions on major technical decisions
 - **Learning time**: Block calendar time for exploring new technologies
 
-### Example: At Definex, I didn't code the entire middleware solution for Garanti Bank, but I:
+### Example: At Definex, I didn't code the entire middleware solution for a large Turkish bank, but I:
 - Designed the overall architecture
 - Made key technology choices (Spring Boot, PostgreSQL, Redis)
 - Guided the team through complex integration challenges

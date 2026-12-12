@@ -107,7 +107,7 @@ The AI provided functional code, but missed critical business rules, regulatory 
 
 ### 3. System Integration Complexity
 
-When integrating with Garanti Bank's legacy systems, AI helped with:
+When integrating with a large Turkish bank's legacy systems, AI helped with:
 - ✅ XML parsing and SOAP client generation
 - ✅ Data transformation logic
 - ✅ Error handling patterns

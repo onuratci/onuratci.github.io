@@ -9,7 +9,7 @@ author: Onur Atci
 
 One of the great myths of modern software engineering is that you always get to work on "greenfield" projects—starting entirely from scratch with the latest, greatest technologies. The reality, especially in the enterprise banking sector, is quite different. 
 
-During my time working on projects for major financial institutions like Garanti Bank and Definex, the primary architectural challenge wasn't building something entirely new; it was seamlessly integrating modern microservices with massive, decades-old monolithic core banking systems (often running on mainframes or heavy SOA architectures).
+During my time working on projects for major financial institutions in Turkey, the primary architectural challenge wasn't building something entirely new; it was seamlessly integrating modern microservices with massive, decades-old monolithic core banking systems (often running on mainframes or heavy SOA architectures).
 
 When dealing with mission-critical financial data, a "rip-and-replace" approach is a non-starter due to the unacceptable risk it poses. Instead, a phased, pattern-driven modernization strategy is required. Here are the core integration patterns I've relied on to tackle these massive legacy monoliths safely and effectively.
 
