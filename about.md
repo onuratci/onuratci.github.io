@@ -90,7 +90,6 @@ Development and maintenance of Samsung and Turkcell embeded Android applications
 
 - **Email**: [onuratci@icloud.com](mailto:onuratci@icloud.com)
 - **LinkedIn**: [linkedin.com/in/onuratci](https://linkedin.com/in/onuratci)
-- **Phone**: +90 532 151 80 18
 
 ---
 
